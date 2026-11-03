@@ -36,8 +36,7 @@ del-ubuntu:sysprof
 del:totem
 
 # GUI - depuis dépôts tiers
-add-ubuntu:code
-add-debian:codium
+add:code
 add:firefox
 add:firefox-l10n-fr
 

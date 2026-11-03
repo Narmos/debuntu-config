@@ -446,26 +446,6 @@ if ! check_apt_repo vscode.sources \
 	check_cmd
 fi
 
-## VSCodium
-if ! check_apt_repo vscodium.sources \
-	&& [[ -f "${ASSETS_PATH}/apt/sources.list.d/vscodium.sources" ]]; then
-	
-	echo " ↳ Configuration du dépôt APT : VSCodium "
-
-	echo -n "  ↳ Import de la clé de signature du dépôt "
-	wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg \
-	| gpg --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg
-	check_cmd
-
-	echo -n "  ↳ Ajout du dépôt "
-	cp -uv "${ASSETS_PATH}/apt/sources.list.d/vscodium.sources" "/etc/apt/sources.list.d/" &>> "${LOG_FILE}"
-	check_cmd
-
-	echo -n "  ↳ Refresh du cache "
-	refresh_apt_cache
-	check_cmd
-fi
-
 ## Flathub
 if [[ "${IS_FLATPAK_ENABLED}" == "true" ]] \
 	&& check_apt_pkg "flatpak" \
