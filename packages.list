@@ -61,10 +61,6 @@ add-debian:gnome-shell-extension-dashtodock
 add-debian:gnome-shell-extension-tiling-assistant
 del-debian:gnome-shell-extension-prefs
 
-# Yaru (thème Ubuntu)
-add-debian:yaru-theme-gnome-shell
-add-debian:yaru-theme-gtk
-
 # Python
 add:python3-pip
 add:python3-tk
