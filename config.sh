@@ -46,6 +46,21 @@ else
 	FASTFETCH_CONFIG="default"
 fi
 
+# Fichier de configuration et paramètres VS Code
+VSCODE_SETTINGSFILE="${USER_PATH}/.config/Code/User/settings.json"
+VSCODE_SETTINGS=(
+	"chat.disableAIFeatures|true"
+	"chat.titleBar.openInAgentsWindow.enabled|false"
+	"chat.titleBar.signIn.enabled|false"
+	"git.autofetch|true"
+	"security.workspace.trust.enabled|false"
+	"telemetry.editStats.enabled|false"
+	"telemetry.feedback.enabled|false"
+	"telemetry.telemetryLevel|\"off\""
+	"update.showReleaseNotes|false"
+	"workbench.enableExperiments|false"
+)
+
 # Informations sur la distribution
 if [[ -e "/etc/os-release" ]]; then
 	OS_RELEASE="/etc/os-release"
@@ -201,6 +216,20 @@ add_snap_classic_pkg() {
 
 del_snap_pkg() {
 	snap remove --purge "${1:-}" &>> "${LOG_FILE}"
+}
+
+### Gestionnaire d'extensions VS Code
+
+check_vscode_ext() {
+	sudo -u "${CURRENT_USER}" code --list-extensions | grep -q "${1:-}" &>/dev/null
+}
+
+add_vscode_ext() {
+	sudo -u "${CURRENT_USER}" code --install-extension "${1:-}" --force &>> "${LOG_FILE}"
+}
+
+del_vscode_ext() {
+	sudo -u "${CURRENT_USER}" code --uninstall-extension "${1:-}" --force &>> "${LOG_FILE}"
 }
 
 #####################
@@ -644,6 +673,74 @@ if check_apt_pkg "bash" \
 		cat "${ASSETS_PATH}/bash/bashrc" | sudo -u "${CURRENT_USER}" tee -a "${USER_PATH}/.bashrc" | sudo tee -a "${LOG_FILE}" &>/dev/null
 		check_cmd
 	fi
+fi
+
+## VS Code
+if check_apt_pkg "code" \
+	&& command -v code &> /dev/null; then
+	echo -e " ↳ Configuration de VS Code"
+
+	# Installation/suppression des extensions selon fichier vscode.list
+	if [[ -f "${SCRIPT_PATH}/vscode.list" ]]; then
+		while read -r line || [[ -n "${line}" ]]; do
+			[[ -z "${line:-}" || "${line}" =~ ^[[:space:]]*# || "${line}" =~ ^[[:space:]]*$ ]] && continue
+			case "${line}" in
+				add:*)
+					vscode_ext="${line#add*:}"
+					if ! check_vscode_ext "${vscode_ext}"; then
+						echo -n "  ↳ Installation de l'extension : ${vscode_ext} "
+						add_vscode_ext "${vscode_ext}"
+						check_cmd
+					fi
+					;;
+				del:*)
+					vscode_ext="${line#del*:}"
+					if check_vscode_ext "${vscode_ext}"; then
+						echo -n "  ↳ Suppression de l'extension : ${vscode_ext} "
+						del_vscode_ext "${vscode_ext}"
+						check_cmd
+					fi
+					;;
+			esac
+		done < "${SCRIPT_PATH}/vscode.list"
+	else
+		echo -e "  ↳ ${TXT_YELLOW}${TXT_BOLD}ATTENTION⤳${TXT_RESET} Le fichier vscode.list n'existe pas !"
+	fi
+
+	if [[ ! -f "${VSCODE_SETTINGSFILE}" ]]; then
+		echo -n "  ↳ Création du fichier de config ($VSCODE_SETTINGSFILE) "
+		echo "{}" > "${VSCODE_SETTINGSFILE}"
+		check_cmd
+	fi
+
+	echo -n "  ↳ Mise à jour de la config (si nécessaire) "
+	
+	# On prépare les arguments de manière dynamique pour jq
+	jq_args=()
+	jq_filter=""
+	count=0
+
+	for vscode_setting in "${VSCODE_SETTINGS[@]}"; do
+		IFS="|" read -r key value <<< "${vscode_setting}"
+		
+		# On génère des noms de variables dynamiques pour jq (ex: k0, v0, k1, v1...)
+		jq_args+=(--arg "k${count}" "${key}" --argjson "v${count}" "${value}")
+		
+		# On enchaîne les filtres jq (ex: .[$k0] = $v0 | .[$k1] = $v1)
+		if [ ${count} -eq 0 ]; then
+		    jq_filter=".[\$k${count}] = \$v${count}"
+		else
+		    jq_filter="${jq_filter} | .[\$k${count}] = \$v${count}"
+		fi
+		((count++))
+	done
+
+	# On applique toutes les modifications en une fois
+	jq "${jq_args[@]}" "${jq_filter}" "${VSCODE_SETTINGSFILE}" > tmp.json && \
+	mv tmp.json "${VSCODE_SETTINGSFILE}" && \
+	chown "${CURRENT_USER}":$(id -gn "${CURRENT_USER}") "${VSCODE_SETTINGSFILE}" && \
+	chmod 644 "${VSCODE_SETTINGSFILE}"
+	check_cmd
 fi
 
 ## Bluetooth

@@ -1,0 +1,12 @@
+#add:extension_name
+#del:extension_name
+
+# Langue FR
+add:ms-ceintl.vscode-language-pack-fr
+
+# Python
+add:ms-python.python
+
+# Thèmes de couleur
+add:eliverlara.andromeda
+add:thiagolciobittencourt.ubuntuvscode

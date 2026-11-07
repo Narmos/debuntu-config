@@ -38,7 +38,8 @@ Script d'automatisation pour configurer et mettre à jour mes systèmes Debian e
 ├── config.sh           # Script principal
 ├── flatpak.list        # Liste des paquets Flatpak à installer/désinstaller
 ├── packages.list       # Liste des paquets Deb à installer/désinstaller
-└── snap.list           # Liste des paquets Snap à installer/désinstaller
+├── snap.list           # Liste des paquets Snap à installer/désinstaller
+└── vscode.list         # Liste des extensions VS Code à installer/désinstaller
 ```
 
 ---
