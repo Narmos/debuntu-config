@@ -1,12 +1,6 @@
-### Pour Debian et Ubuntu
-#add:packagename
-#del:packagename
-### Pour Debian uniquement
-#add-debian:packagename
-#del-debian:packagename
-### Pour Ubuntu uniquement
-#add-ubuntu:packagename
-#del-ubuntu:packagename
+# SYNTAXE
+#   {add|del}[-debian|-ubuntu]:packagename
+#   Sans suffixe : s'applique à Debian et Ubuntu
 
 add:com.github.tchx84.Flatseal
 add:com.mattjakeman.ExtensionManager
