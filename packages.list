@@ -37,6 +37,7 @@ add:firefox-l10n-fr
 add:dconf-editor
 add:gnome-boxes
 add:gnome-connections
+add:gnome-sushi
 add:gnome-tweaks
 del:gnome-calendar
 del:gnome-contacts
@@ -55,6 +56,7 @@ add-debian:gnome-shell-extension-tiling-assistant
 del-debian:gnome-shell-extension-prefs
 
 # Python
+add:python3-nautilus
 add:python3-pip
 add:python3-tk
 add:python3-venv
