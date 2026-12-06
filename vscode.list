@@ -1,11 +1,15 @@
-#add:extension_name
-#del:extension_name
+# SYNTAXE
+#   {add|del}:extension_name
 
 # Langue FR
 add:ms-ceintl.vscode-language-pack-fr
 
-# Python
+# Language
 add:ms-python.python
+
+# IA locale
+add:chakyiuli.local-autocomplete
+add:continue.continue
 
 # Thèmes de couleur
 add:eliverlara.andromeda
