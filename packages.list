@@ -36,10 +36,10 @@ add:firefox-l10n-fr
 # GNOME - applications
 add:dconf-editor
 add:gnome-boxes
-add:gnome-calendar
 add:gnome-connections
-add:gnome-contacts
 add:gnome-tweaks
+del:gnome-calendar
+del:gnome-contacts
 del:gnome-maps
 del:gnome-music
 del:gnome-snapshot
