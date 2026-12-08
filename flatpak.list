@@ -4,7 +4,7 @@
 
 add:com.github.tchx84.Flatseal
 add:com.mattjakeman.ExtensionManager
-add:io.github.kolunmi.Bazaar
+add-ubuntu:io.github.kolunmi.Bazaar
 add:io.podman_desktop.PodmanDesktop
 add:it.mijorus.gearlever
 add:org.gimp.GIMP
