@@ -709,7 +709,7 @@ if check_apt_pkg "code" \
 
 	if [[ ! -f "${VSCODE_SETTINGSFILE}" ]]; then
 		echo -n "  ↳ Création du fichier de config ($VSCODE_SETTINGSFILE) "
-		echo "{}" > "${VSCODE_SETTINGSFILE}"
+		sudo -u "${CURRENT_USER}" mkdir -p "$(dirname "${VSCODE_SETTINGSFILE}")" && echo "{}" > "${VSCODE_SETTINGSFILE}"
 		check_cmd
 	fi
 
