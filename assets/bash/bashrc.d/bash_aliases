@@ -7,9 +7,9 @@ alias kernel='uname -r'
 alias os='cat /etc/os-release'
 # Fastfetch
 if [[ "$(cat /sys/devices/virtual/dmi/id/product_version 2>/dev/null)" == ThinkPad* ]]; then
-	alias ff='fastfetch -l ~/.config/fastfetch/thinkpad-v.txt'
+    alias ff='fastfetch -l ~/.config/fastfetch/thinkpad-v.txt'
 else
-	alias ff='fastfetch'
+    alias ff='fastfetch'
 fi
 
 ## System update
