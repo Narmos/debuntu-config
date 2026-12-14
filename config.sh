@@ -534,6 +534,13 @@ else
 	echo -e " ↳ ${TXT_YELLOW}${TXT_BOLD}ATTENTION⤳${TXT_RESET} Le fichier packages.list n'existe pas !"
 fi
 
+## Suppression de la suite LibreOffice préinstallée
+if check_apt_pkg "libreoffice-core"; then
+	echo -n " ↳ Suppression de la suite LibreOffice "
+	apt-get autoremove --purge -y libreoffice-* &>> "${LOG_FILE}"
+	check_cmd
+fi
+
 ## Spécifique pour Lenovo ThinkPad X9-15 gen 1
 if [[ "${HARDWARE_MODEL}" == "ThinkPad X9-15 Gen 1" ]]; then
 	if [[ "${OSR_ID}" == "debian" ]] && ! check_apt_pkg "firmware-cirrus"; then
@@ -541,13 +548,6 @@ if [[ "${HARDWARE_MODEL}" == "ThinkPad X9-15 Gen 1" ]]; then
 		add_apt_pkg "firmware-cirrus"
 		check_cmd
 	fi
-fi
-
-## Suppression de la suite LibreOffice préinstallée
-if check_apt_pkg "libreoffice-core"; then
-	echo -n " ↳ Suppression de la suite LibreOffice "
-	apt-get autoremove --purge -y libreoffice-* &>> "${LOG_FILE}"
-	check_cmd
 fi
 
 ### INSTALLATION/SUPPRESSION FLATPAK
@@ -634,22 +634,6 @@ fi
 ### CONFIGURATION SYSTÈME
 echo -e "${TXT_BOLD}Configuration personnalisée du système ${TXT_RESET}"
 
-## Fastfetch
-if check_apt_pkg "fastfetch" \
-	&& [[ -d "${ASSETS_PATH}/fastfetch/${FASTFETCH_CONFIG}" ]]; then
-	echo -e " ↳ Configuration de Fastfetch"
-
-	if [[ ! -d "${USER_PATH}/.config/fastfetch" ]]; then
-		echo -n "  ↳ Création du dossier de config (~/.config/fastfetch) "
-		sudo -u "${CURRENT_USER}" mkdir -p "${USER_PATH}/.config/fastfetch"
-		check_cmd
-	fi
-
-	echo -n "  ↳ Mise à jour de la config (si nécessaire) "
-	sudo -u "${CURRENT_USER}" cp -ruv "${ASSETS_PATH}/fastfetch/${FASTFETCH_CONFIG}/." "${USER_PATH}/.config/fastfetch/" | sudo tee -a "${LOG_FILE}" &>/dev/null
-	check_cmd
-fi
-
 ## Bash
 if check_apt_pkg "bash" \
 	&& [[ -d "${ASSETS_PATH}/bash/bashrc.d" ]]; then
@@ -673,6 +657,22 @@ if check_apt_pkg "bash" \
 		cat "${ASSETS_PATH}/bash/bashrc" | sudo -u "${CURRENT_USER}" tee -a "${USER_PATH}/.bashrc" | sudo tee -a "${LOG_FILE}" &>/dev/null
 		check_cmd
 	fi
+fi
+
+## Fastfetch
+if check_apt_pkg "fastfetch" \
+	&& [[ -d "${ASSETS_PATH}/fastfetch/${FASTFETCH_CONFIG}" ]]; then
+	echo -e " ↳ Configuration de Fastfetch"
+
+	if [[ ! -d "${USER_PATH}/.config/fastfetch" ]]; then
+		echo -n "  ↳ Création du dossier de config (~/.config/fastfetch) "
+		sudo -u "${CURRENT_USER}" mkdir -p "${USER_PATH}/.config/fastfetch"
+		check_cmd
+	fi
+
+	echo -n "  ↳ Mise à jour de la config (si nécessaire) "
+	sudo -u "${CURRENT_USER}" cp -ruv "${ASSETS_PATH}/fastfetch/${FASTFETCH_CONFIG}/." "${USER_PATH}/.config/fastfetch/" | sudo tee -a "${LOG_FILE}" &>/dev/null
+	check_cmd
 fi
 
 ## VS Code

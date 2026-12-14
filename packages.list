@@ -4,6 +4,7 @@
 
 # CLI
 add:7zip
+add:curl
 add:fastfetch
 add:git
 add:lm-sensors
@@ -12,21 +13,12 @@ add:shellcheck
 add:wakeonlan
 
 # GUI
-add:deja-dup
-add:file-roller
 add:filezilla
 add:gparted
-add:ptyxis
-add:simple-scan
 add:virt-viewer
 add:vlc
-del-debian:evolution
 del-debian:firefox-esr
-del-debian:malcontent
-del:shotwell
-del:showtime
 del-ubuntu:sysprof
-del:totem
 
 # GUI - depuis dépôts tiers
 add:code
@@ -35,10 +27,15 @@ add:firefox-l10n-fr
 
 # GNOME - applications
 add:dconf-editor
+add:deja-dup
+add:file-roller
 add:gnome-boxes
 add:gnome-connections
 add:gnome-sushi
 add:gnome-tweaks
+add:ptyxis
+add:simple-scan
+del:evolution
 del:gnome-calendar
 del:gnome-contacts
 del:gnome-maps
@@ -48,6 +45,10 @@ del:gnome-sound-recorder
 del:gnome-terminal
 del:gnome-tour
 del:gnome-weather
+del:malcontent
+del:shotwell
+del:showtime
+del:totem
 
 # GNOME - extensions
 add-debian:gnome-shell-extension-appindicator
