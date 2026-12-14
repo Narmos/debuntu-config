@@ -65,3 +65,5 @@ add:python3-venv
 add:libfuse2t64
 # Dépendance pour l'AppImage kDrive
 add:libopengl0
+# Dépendance pour installer les extensions VS Code
+add:libssl3t64
